@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>어부바 | 청소년모임</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23DFD660'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://resource.stibee.com/subscribe/stb_subscribe_form_style.css">
+  <style>
+    :root {
+      --yellow: #F2C94C;
+      --yellow-light: #FDF3C5;
+      --yellow-dark: #C9A000;
+      --black: #1A1A1A;
+      --charcoal: #2C2C2C;
+      --gray: #6B6B6B;
+      --cream: #FAFAF5;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--black);
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(250, 250, 245, 0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--black);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-dot {
+      width: 10px; height: 10px;
+      background: var(--yellow);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-logo svg .cls-1 {
+      fill: var(--black);
+      stroke: var(--black);
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--yellow-dark);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 48px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: clamp(100px, 16vw, 240px);
+      font-weight: 400;
+      color: var(--yellow);
+      opacity: 0.12;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 8px;
+    }
+
+    /* hero-tag removed */
+
+    .hero-title {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: clamp(56px, 9vw, 120px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .hero-title span { color: var(--yellow-dark); }
+
+    .hero-sub {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: clamp(16px, 2vw, 24px);
+      color: var(--gray);
+      margin-bottom: 56px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1.5px solid var(--black);
+      padding-top: 28px;
+    }
+
+    .hero-desc {
+      max-width: 460px;
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--charcoal);
+    }
+
+    .hero-cta { display: flex; gap: 14px; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 14px 32px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: 2px solid var(--black);
+      transition: all 0.22s;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .btn-primary:hover { background: var(--yellow); color: var(--black); }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--black);
+      padding: 14px 32px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: 2px solid var(--black);
+      transition: all 0.22s;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .btn-outline:hover { background: var(--black); color: var(--yellow); }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--yellow);
+      border-top: 1.5px solid var(--black);
+      border-bottom: 1.5px solid var(--black);
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: scroll 22s linear infinite;
+    }
+
+    .marquee-track span {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: var(--black);
+      margin-right: 56px;
+    }
+
+    .marquee-track span::before { content: '★  '; font-size: 11px; }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION COMMONS ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px; height: 2px;
+      background: var(--yellow-dark);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 120px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-headline {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: clamp(36px, 4.5vw, 60px);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .about-headline em {
+      font-style: normal;
+      color: var(--yellow-dark);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+
+    .about-body p {
+      font-size: 15.5px;
+      line-height: 2.0;
+      color: var(--charcoal);
+      margin-bottom: 18px;
+    }
+
+    .values {
+      margin-top: 40px;
+    }
+
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 20px 0;
+      border-top: 1px solid #E0E0D8;
+    }
+
+    .value-num {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 38px;
+      color: var(--yellow);
+      line-height: 1;
+      min-width: 42px;
+    }
+
+    .value-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .value-text p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--gray);
+    }
+
+    /* ── ISSUES ── */
+    .issues-wrap {
+      background: var(--black);
+      padding: 100px 48px;
+      color: var(--white);
+    }
+
+    .issues-inner { max-width: 1200px; margin: 0 auto; }
+
+    .issues-wrap .section-label { color: var(--yellow); }
+    .issues-wrap .section-label::before { background: var(--yellow); }
+
+    .issues-title {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 56px;
+      color: var(--white);
+    }
+
+    .issues-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .issue-card {
+      background: #242424;
+      padding: 36px 30px;
+      transition: background 0.22s, color 0.22s;
+    }
+
+    .issue-card:hover { background: var(--yellow); }
+    .issue-card:hover .ic-title,
+    .issue-card:hover .ic-desc { color: var(--black); }
+
+    .ic-icon { font-size: 26px; margin-bottom: 18px; }
+
+    .ic-title {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      margin-bottom: 10px;
+      transition: color 0.22s;
+    }
+
+    .ic-desc {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: #999;
+      transition: color 0.22s;
+    }
+
+    /* ── JOIN ── */
+    #join {
+      padding: 120px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .join-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+    }
+
+    .join-title {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: clamp(40px, 5vw, 64px);
+      letter-spacing: -2px;
+      line-height: 1.05;
+    }
+
+    .join-note {
+      font-size: 14px;
+      color: var(--gray);
+      max-width: 280px;
+      text-align: right;
+      line-height: 1.75;
+    }
+
+    .form-frame {
+      border: 1.5px solid var(--black);
+      overflow: hidden;
+    }
+
+    .form-frame iframe {
+      width: 100%;
+      min-height: 700px;
+      border: none;
+      display: block;
+    }
+
+    .join-contact {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .join-contact a {
+      color: var(--black);
+      font-weight: 700;
+    }
+
+    /* ── SUPPORT ── */
+    #support {
+      background: var(--yellow-light);
+      border-top: 1.5px solid var(--black);
+      border-bottom: 1.5px solid var(--black);
+      padding: 120px 48px;
+    }
+
+    .support-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .support-title {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: clamp(36px, 4vw, 52px);
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .support-desc {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--charcoal);
+    }
+
+    .coming-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--black);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      margin-top: 20px;
+    }
+
+    .support-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .account-card {
+      background: var(--white);
+      border: 1.5px solid var(--black);
+      padding: 32px 36px;
+    }
+
+    .ac-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+
+    .ac-bank {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .ac-number {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 34px;
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .ac-holder {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .support-tip {
+      background: var(--yellow);
+      border: 1.5px solid var(--black);
+      padding: 20px 24px;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .support-tip strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 64px 48px;
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+    }
+
+    .footer-logo {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: 30px;
+      color: var(--yellow);
+      letter-spacing: 0px;
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.8;
+    }
+
+    .footer-contact {
+      font-size: 14px;
+      color: #aaa;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .footer-contact a { color: var(--yellow); text-decoration: none; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid #2E2E2E;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* ── NEWS ── */
+    #news {
+      padding: 120px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 2px solid var(--black);
+    }
+
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+    }
+
+    .news-title {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: clamp(36px, 4.5vw, 58px);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .news-sheet-note {
+      font-size: 12px;
+      color: var(--gray);
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    .news-filters {
+      display: flex;
+      gap: 0;
+      margin-bottom: 0;
+      border-bottom: 1.5px solid var(--black);
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1.5px;
+      padding: 10px 22px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all 0.18s;
+      letter-spacing: 0.3px;
+    }
+
+    .filter-btn:hover { color: var(--black); }
+
+    .filter-btn.active {
+      color: var(--black);
+      font-weight: 700;
+      border-bottom-color: var(--yellow-dark);
+    }
+
+    .news-list {
+      margin-top: 0;
+    }
+
+    .news-item {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #E8E8E0;
+      text-decoration: none;
+      color: var(--black);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+
+    .news-item:hover .news-item-title {
+      color: var(--yellow-dark);
+    }
+
+    .news-item-date {
+      font-size: 12px;
+      color: var(--gray);
+      white-space: nowrap;
+      min-width: 80px;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .news-item-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .news-item-cat.cat-공지 { background: var(--black); color: var(--yellow); }
+    .news-item-cat.cat-활동 { background: var(--yellow); color: var(--black); }
+    .news-item-cat.cat-입장 { background: #E8E8E0; color: var(--black); }
+
+    .news-item-title {
+      font-size: 15px;
+      line-height: 1.5;
+      flex: 1;
+      transition: color 0.18s;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .news-arrow {
+      font-size: 13px;
+      color: var(--gray);
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+
+    .news-item:hover .news-arrow { opacity: 1; }
+
+    .news-loading {
+      padding: 60px 0;
+      text-align: center;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .news-empty {
+      padding: 60px 0;
+      text-align: center;
+      color: var(--gray);
+      font-size: 14px;
+      border-top: 1px solid #E8E8E0;
+    }
+
+    .news-setup-box {
+      background: var(--yellow-light);
+      border: 1.5px solid var(--yellow-dark);
+      padding: 20px 24px;
+      margin-top: 20px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--charcoal);
+    }
+
+    .news-setup-box strong { font-weight: 700; display: block; margin-bottom: 4px; }
+    .news-setup-box code {
+      background: var(--white);
+      padding: 2px 6px;
+      font-size: 12px;
+      border: 1px solid #DDD;
+    }
+
+    /* ── NEWS MODAL ── */
+    .news-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .news-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .news-modal {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(680px, 100vw);
+      background: var(--cream);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      border-left: 1.5px solid var(--black);
+      overflow: hidden;
+    }
+    .news-modal.open { transform: translateX(0); }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 36px;
+      border-bottom: 1.5px solid var(--black);
+      flex-shrink: 0;
+    }
+    .modal-meta { display: flex; align-items: center; gap: 12px; }
+    .modal-date { font-size: 13px; color: var(--gray); font-family: 'Noto Sans KR', sans-serif; }
+    .modal-close {
+      background: none;
+      border: 1.5px solid var(--black);
+      width: 36px; height: 36px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--black);
+      transition: all 0.18s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--black); color: var(--yellow); }
+    .modal-body { flex: 1; overflow-y: auto; padding: 40px 36px; }
+    .modal-title {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.4;
+      margin-bottom: 32px;
+      color: var(--black);
+    }
+    .modal-content {
+      font-size: 15px;
+      line-height: 2.0;
+      color: var(--charcoal);
+      font-family: 'Noto Sans KR', sans-serif;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+    .modal-footer {
+      padding: 24px 36px;
+      border-top: 1.5px solid var(--black);
+      flex-shrink: 0;
+    }
+    .modal-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 12px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'Noto Sans KR', sans-serif;
+      text-decoration: none;
+      border: 2px solid var(--black);
+      transition: all 0.2s;
+    }
+    .modal-link-btn:hover { background: var(--yellow); color: var(--black); }
+    @media (max-width: 800px) {
+      .news-modal { width: 100vw; border-left: none; border-top: 1.5px solid var(--black); top: 60px; }
+      .modal-header, .modal-body, .modal-footer { padding-left: 24px; padding-right: 24px; }
+    }
+
+    /* ── RESPONSIVE NEWS ── */
+    @media (max-width: 800px) {
+      #news { padding: 80px 24px; }
+      .news-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .news-item { flex-wrap: wrap; gap: 8px; }
+      .news-item-date { min-width: auto; }
+    }
+
+    
+    @media (max-width: 800px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #home { padding: 100px 24px 48px; }
+      .hero-bottom { flex-direction: column; gap: 24px; align-items: flex-start; }
+      .about-grid, .support-inner { grid-template-columns: 1fr; gap: 48px; }
+      .issues-grid { grid-template-columns: 1fr; }
+      #about, #join { padding: 80px 24px; }
+      #support { padding: 80px 24px; }
+      .join-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .join-note { text-align: left; }
+      .issues-wrap { padding: 80px 24px; }
+      footer { padding: 48px 24px; }
+      .footer-top { flex-direction: column; gap: 28px; }
+      .footer-contact { text-align: left; }
+      .footer-bottom { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">
+      <span class="nav-dot"></span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480.01 174.24" height="26" aria-label="어부바">
+        <style>.cls-1{fill:#231815;stroke:#231815;stroke-miterlimit:10;stroke-width:4px;}</style>
+        <path class="cls-1" d="M132.53,10.92c1.2-.93,3.01-1.4,5.41-1.4,4.21,0,6.62,1.27,7.22,3.8.6,2.53.68,11.4.23,26.6v.8c-.75,32-.75,54.53,0,67.6.45,5.33.9,14,1.35,26,.3,10.13.6,16.27.9,18.4.75,5.87-1.43,9.6-6.54,11.2-1.66.53-3.05.63-4.17.3-1.13-.33-2.45-1.23-3.95-2.7-1.66-1.47-2.63-3.9-2.93-7.3-.3-3.4-.68-14.1-1.13-32.1-.6-22.27-1.2-33.67-1.8-34.2-.45-.4-1.28-.5-2.48-.3-1.21.2-4.06.97-8.57,2.3-.6.27-1.96.7-4.06,1.3-2.11.6-3.61,1.03-4.51,1.3-6.47,1.87-10.26,3.3-11.39,4.3s-1.92,3.5-2.37,7.5c-.45,3.87-1.66,9.13-3.61,15.8-.3.93-.79,2.43-1.47,4.5-.68,2.07-1.09,3.5-1.24,4.3-1.66,5.33-4.02,10.23-7.1,14.7-3.08,4.47-6.2,7.57-9.36,9.3-5.41,2.93-11.99,4.4-19.74,4.4s-14.47-1.47-20.19-4.4c-7.97-4.13-14.55-11.13-19.74-21-5.19-9.87-8.01-20.67-8.46-32.4-.3-8.67.82-16.53,3.38-23.6,5.41-15.07,13-28.37,22.78-39.9,9.77-11.53,18.19-17.3,25.26-17.3,3.91,0,8.35,1.27,13.31,3.8,4.96,2.53,9.25,5.67,12.86,9.4,2.4,2.53,4.74,5.53,6.99,9,2.26,3.47,3.38,5.73,3.38,6.8,0,.4.15.8.45,1.2.6.53,1.58,3.6,2.93,9.2.45,1.33.94,4.57,1.47,9.7.53,5.13.86,8.83,1.02,11.1,0,.27.19.43.56.5.37.07.98,0,1.8-.2.82-.2,1.92-.47,3.27-.8,1.35-.33,3.01-.9,4.96-1.7,4.36-1.33,8.65-2.53,12.86-3.6,4.06-.93,6.35-1.7,6.88-2.3.52-.6.79-2.63.79-6.1.3-24.4.68-39.1,1.13-44.1.45-5,1.65-8.23,3.61-9.7ZM60.35,37.52c-2.26-1.47-3.91-2.23-4.96-2.3-1.05-.07-1.52-.08-2.58,1.25-2.31,2.92-3.37,4.25-5.77,6.65-9.02,9.47-16.01,19.47-20.98,30-4.96,10.53-6.92,19.47-5.86,26.8,1.5,9.2,4.17,17.4,8.01,24.6s8.23,12.27,13.2,15.2c3.16,1.73,6.99,2.37,11.5,1.9,4.51-.47,7.97-1.9,10.38-4.3,2.4-2.4,4.88-6.93,7.44-13.6,2.56-6.67,4.51-13.67,5.86-21,.15-.4.37-1.5.68-3.3.3-1.8.53-3.1.68-3.9.6-2.8.9-8.5.9-17.1s-.3-14.03-.9-16.3c-2.41-10.4-8.27-18.6-17.59-24.6Z"/>
+        <path class="cls-1" d="M285,98.38c5.56-.67,9.62-.17,12.18,1.5,2.56,1.67,3.38,4.5,2.48,8.5-.75,3.07-2.26,5.03-4.51,5.9-2.26.87-7.3,1.37-15.11,1.5-8.12.27-13.84.54-17.14.8-3.31.53-5.72.67-7.22.4-1.35-.13-2.9-.07-4.62.2-1.73.27-2.75.6-3.05,1-.6.67-1.02,6.8-1.24,18.4-.23,11.6-.11,19.73.34,24.4.3,3.73.19,6.17-.34,7.3-.53,1.13-1.84,1.97-3.95,2.5-5.11,1.2-8.8-.33-11.05-4.6-.45-1.07-.72-2.8-.79-5.2-.08-2.4-.11-9.07-.11-20l.23-23h-3.83c-9.33.27-21.13,1.53-35.41,3.8-9.78,1.6-16.39,2.43-19.85,2.5-3.46.07-5.94-.5-7.44-1.7-2.56-2.27-3.2-4.67-1.92-7.2,1.28-2.53,3.87-4.2,7.78-5,.45,0,1.58-.17,3.38-.5,1.8-.33,3.08-.57,3.83-.7,3.61-.67,6.46-1.13,8.57-1.4,11.28-1.33,19.32-2.46,24.13-3.4,10.07-1.87,20.9-3,32.48-3.4,19.85-.67,33.91-1.53,42.18-2.6ZM275.53,2.98c1.95-.53,3.8-.1,5.53,1.3,1.73,1.4,3.12,3.57,4.17,6.5.75,2,1.32,9.57,1.69,22.7.37,13.13.34,23.3-.11,30.5-.3,4-.56,7.07-.79,9.2-.23,2.13-.64,4.2-1.24,6.2-.6,2-1.24,3.4-1.92,4.2-.68.8-1.88,1.53-3.61,2.2-1.73.67-3.5,1.1-5.3,1.3-1.8.2-4.29.37-7.44.5-6.47.13-10.98.47-13.53,1l-6.54,1c-1.96.27-9.4,1.13-22.33,2.6-3.16.4-6.84.73-11.05,1-5.11.4-9.4.87-12.86,1.4-3.76.4-6.62.67-8.57.8-1.96.13-3.87-.17-5.75-.9-1.88-.73-3.2-1.6-3.95-2.6-.75-1-1.54-2.97-2.37-5.9-.83-2.93-1.39-5.97-1.69-9.1-.3-3.13-.75-7.77-1.35-13.9-.9-12.13-1.5-21.13-1.8-27-.3-5.87-.15-10.73.45-14.6.6-3.87,1.54-6.23,2.82-7.1,1.28-.87,3.27-1.3,5.98-1.3,3.01,0,5.04.87,6.09,2.6,1.05,1.73,1.58,5.13,1.58,10.2,0,9.07.45,15.53,1.35,19.4.3.8,1.16,1.13,2.59,1,1.43-.13,4.85-1,10.26-2.6,6.16-1.87,10.52-3,13.08-3.4.45-.13,1.09-.27,1.92-.4.82-.13,1.65-.27,2.48-.4.82-.13,1.39-.27,1.69-.4,1.05-.13,3.76-.53,8.12-1.2,1.2-.13,2.89-.37,5.08-.7,2.18-.33,3.57-.57,4.17-.7,2.26-.4,6.84-.73,13.76-1,5.86-.27,9.55-.5,11.05-.7,1.5-.2,2.37-.57,2.59-1.1.23-.53.26-4.87.11-13-.15-7.33.07-11.93.68-13.8.6-1.87,2.26-3.13,4.96-3.8ZM269.89,50.98c-1.21-1.07-9.51-.73-24.92,1-15.42,1.73-25.68,3.47-30.79,5.2-.15.13-.72.37-1.69.7-.98.33-1.77.57-2.37.7-1.96.53-4.62,1.6-8.01,3.2-3.38,1.6-5.68,2.8-6.88,3.6-1.21.8-1.84,1.77-1.92,2.9-.08,1.13.26,3.17,1.01,6.1.6,2.8,1.47,4.4,2.59,4.8,1.13.4,4.47.27,10.04-.4,4.36-.4,8.65-.8,12.86-1.2,3.16-.27,10.83-1.27,23.01-3,.6-.13,1.43-.27,2.48-.4,1.05-.13,2.29-.3,3.72-.5,1.43-.2,2.52-.37,3.27-.5,9.62-1.33,15.03-2.87,16.24-4.6,1.05-1.33,1.73-4.43,2.03-9.3.3-4.87.07-7.63-.68-8.3Z"/>
+        <path class="cls-1" d="M393.74,14.88c2.4-1.47,5-1.37,7.78.3,2.78,1.67,4.77,4.23,5.98,7.7.75,2.13,1.16,8.27,1.24,18.4.07,10.13-.19,17.87-.79,23.2-.75,8-1.2,12.87-1.35,14.6-.45,4.27-.9,7.67-1.35,10.2-.3,2-.68,5.54-1.13,10.6-.3,2.93-.68,6.6-1.13,11,0,.67-.08,1.53-.23,2.6-.15,1.07-.3,2.27-.45,3.6-.15,1.33-.3,2.33-.45,3-.45,3.6-.83,7.67-1.13,12.2-1.35,13.87-4.29,22.13-8.8,24.8-2.86,1.73-13.01,2.93-30.45,3.6-17.45.67-28.05.27-31.8-1.2-6.32-2.53-10.41-9.1-12.29-19.7-1.88-10.6-2.14-28.96-.79-55.1.15-3.73.53-12.33,1.13-25.8.45-9.07.82-15.83,1.13-20.3.3-4.47.79-8.27,1.47-11.4.68-3.13,1.47-5.2,2.37-6.2s2.18-1.83,3.83-2.5c4.06-1.6,6.99-1.03,8.8,1.7,1.8,2.73,2.26,7.3,1.35,13.7-.6,3.33-1.09,9.23-1.47,17.7-.38,8.47-.6,15.8-.68,22-.08,6.2.04,9.77.34,10.7,1.05,0,5.41-1.33,13.08-4,3.01-1.07,6.77-1.93,11.28-2.6,1.2-.13,6.16-.93,14.89-2.4,5.86-1.07,9.62-1.73,11.28-2,1.95-.27,3.16-.57,3.61-.9.45-.33.82-1.17,1.13-2.5.45-1.6.82-8.53,1.13-20.8.3-12.27.3-19.53,0-21.8-.45-2.8-.45-5.4,0-7.8s1.28-3.93,2.48-4.6ZM387.42,89.88c-.15-.4-1.24-.67-3.27-.8-2.03-.13-3.2-.07-3.5.2-.3.13-1.88.4-4.74.8-10.83,1.47-20.6,3.93-29.32,7.4-1.05.53-4.21,1.87-9.47,4-1.96.8-3.12,1.4-3.5,1.8-.38.4-.75,1.6-1.13,3.6-.38,2-.34,5,.11,9,.3,8,1.2,15,2.71,21,.75,3.47,1.8,5.8,3.16,7s4.13,1.97,8.35,2.3c4.21.33,10.37.03,18.49-.9,3.46-.27,5.94-.46,7.44-.6,1.5-.13,3.08-.5,4.74-1.1,1.65-.6,2.74-1.17,3.27-1.7.53-.53,1.09-1.63,1.69-3.3.6-1.67.98-3.27,1.13-4.8.15-1.53.37-4.03.68-7.5.45-6.93,1.28-16.2,2.48-27.8.6-5.2.82-8.07.68-8.6ZM429.93,10.69c2.4-.67,4.58-.5,6.54.5,1.95,1,3.31,2.63,4.06,4.9.45,1.47.75,11.13.9,29,.15,22.4.68,34.2,1.58,35.4.3.27.75.33,1.35.2,20-4.4,30.52-3.2,31.58,3.6.6,2.93-.22,5.13-2.48,6.6-2.26,1.47-6.24,2.53-11.95,3.2-12.93,1.2-19.62,2.6-20.08,4.2-.3.67-.6,8.2-.9,22.6-.6,19.2-1.17,30.7-1.69,34.5-.53,3.8-1.92,6.17-4.17,7.1-4.66,2-8.5,1.4-11.5-1.8-1.06-1.2-1.66-2.8-1.8-4.8-.15-2,.07-6.4.68-13.2.6-9.47,1.05-18.67,1.35-27.6.3-10.13.68-21.93,1.13-35.4.6-13.2.75-27.33.45-42.4l-.45-21.8,2.03-2.2c1.2-1.47,2.33-2.33,3.38-2.6Z"/>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#news">소식</a></li>
+      <li><a href="#join">가입</a></li>
+      <li><a href="#support">후원</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg" aria-hidden="true">어부바</div>
+    <h1 class="hero-title">청소년모임<br><span>어부바</span></h1>
+    <p class="hero-sub">좌도, 우도 아닌 위로.</p>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        지금 청소년의 삶을 바꾸기 위해 모였습니다.<br>
+        거창한 이념보다 오늘의 일상에 닿아 있는 문제들을 함께 해결합니다.
+        학교 안에서든, 밖에서든 어부바가 함께합니다.
+      </p>
+      <div class="hero-cta">
+        <a href="#join" class="btn-primary">함께하기 →</a>
+        <a href="#about" class="btn-outline">더 알아보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>학생인권법 통과</span>
+      <span>교내 민주주의</span>
+      <span>고교학점제</span>
+      <span>청소년 교통권</span>
+      <span>학원 12시 조례</span>
+      <span>청소년 극우화 대응</span>
+      <span>학생자치 강화</span>
+      <span>학생인권법 통과</span>
+      <span>교내 민주주의</span>
+      <span>고교학점제</span>
+      <span>청소년 교통권</span>
+      <span>학원 12시 조례</span>
+      <span>청소년 극우화 대응</span>
+      <span>학생자치 강화</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label fade-in">소개</div>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-headline fade-in">
+          99%의 청소년을 위한<br><em>새로운 목소리</em>
+        </h2>
+      </div>
+      <div>
+        <div class="about-body fade-in">
+          <p>지금까지 청소년운동은 소수의 청소년에게만 닿았습니다. 진영논리에 갇힌 목소리는 대부분의 청소년에게 너무 멀게만 느껴졌습니다.</p>
+          <p>어부바는 다릅니다. 좌도 우도 아닌, 청소년의 삶 그 자체를 중심에 놓습니다. 학교에서 공부하는 청소년, 자신만의 길을 찾는 청소년, 모두를 위한 단체입니다.</p>
+          <p>우리는 거창한 이념 대신 실질적인 변화를 만들어냅니다. 학교 안에서 부당함에 맞서고, 제도를 바꾸고, 청소년이 민주주의의 주체가 될 수 있도록 함께 싸웁니다.</p>
+        </div>
+        <div class="values fade-in">
+          <div class="value-item">
+            <div class="value-num">01</div>
+            <div class="value-text">
+              <strong>실용주의</strong>
+              <p>이념보다 청소년의 일상에 직결된 이슈에 집중합니다.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">02</div>
+            <div class="value-text">
+              <strong>포용</strong>
+              <p>중도, 진보, 합리적 성향의 청소년 모두를 아우릅니다.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">03</div>
+            <div class="value-text">
+              <strong>민주주의</strong>
+              <p>학교 안팎의 민주주의를 진전시키기 위해 행동합니다.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">04</div>
+            <div class="value-text">
+              <strong>연대</strong>
+              <p>함께할 때 더 강합니다. 학교 간, 지역 간 분회가 협력합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISSUES -->
+  <div class="issues-wrap">
+    <div class="issues-inner">
+      <div class="section-label fade-in">주요 의제</div>
+      <h2 class="issues-title fade-in">우리가 싸우는 문제들</h2>
+      <div class="issues-grid">
+        <div class="issue-card fade-in">
+          <div class="ic-icon">📋</div>
+          <div class="ic-title">학생인권법 제정</div>
+          <div class="ic-desc">학생인권법 제정을 위해 국회의원과 협력하고, 현장에서 여론을 만들어냅니다.</div>
+        </div>
+        <div class="issue-card fade-in">
+          <div class="ic-icon">🏫</div>
+          <div class="ic-title">학교 민주주의</div>
+          <div class="ic-desc">부당한 학칙에 맞서고, 학생자치를 실질적으로 강화합니다. 학생회 민주화를 위해 학생회장 출마 등으로 직접 뛰어듭니다.</div>
+        </div>
+        <div class="issue-card fade-in">
+          <div class="ic-icon">🎓</div>
+          <div class="ic-title">고교학점제 등 교육 의제</div>
+          <div class="ic-desc">학생들을 위한 학교 교육의 정상화를 이끌어갑니다.</div>
+        </div>
+        <div class="issue-card fade-in">
+          <div class="ic-icon">🚌</div>
+          <div class="ic-title">청소년 이동권</div>
+          <div class="ic-desc">교통 정책에서 청소년이 소외되는 문제를 함께 해결합니다.</div>
+        </div>
+        <div class="issue-card fade-in">
+          <div class="ic-icon">🌙</div>
+          <div class="ic-title">학원 12시 조례 및 학생인권조례 대응</div>
+          <div class="ic-desc">지방의회의 정책 결정 과정에서의 인권침해와 청소년 소외 문제를 지적하고 공론화합니다.</div>
+        </div>
+        <div class="issue-card fade-in">
+          <div class="ic-icon">📢</div>
+          <div class="ic-title">청소년 극우화 대응</div>
+          <div class="ic-desc">SNS를 통한 극우 또래문화 확산에 맞서, 청소년이 민주주의의 주체가 될 수 있도록 합니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="news-header">
+      <h2 class="news-title fade-in">소식</h2>
+
+    </div>
+
+    <div class="news-filters fade-in">
+      <button class="filter-btn active" data-cat="전체">전체</button>
+      <button class="filter-btn" data-cat="공지">공지</button>
+      <button class="filter-btn" data-cat="활동">활동</button>
+      <button class="filter-btn" data-cat="입장">입장</button>
+    </div>
+
+    <div class="news-list" id="newsList">
+      <div class="news-loading">소식을 불러오는 중...</div>
+    </div>
+
+
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="join-header">
+      <h2 class="join-title fade-in">함께하기</h2>
+      <p class="join-note fade-in">
+        만 18세 이하 청소년이라면 누구나 가입할 수 있습니다.
+      </p>
+    </div>
+    <div class="form-frame fade-in">
+      <!-- 구글폼 URL을 아래 YOUR_FORM_ID 자리에 넣어주세요 -->
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfpB17duP3D49vQ68omfHEuNpcJcEfjKmkJ8YWOi8MT7aPpyQ/viewform?embedded=true"
+        loading="lazy"
+        title="어부바 가입 신청">
+        로딩 중…
+      </iframe>
+    </div>
+    <p class="join-contact">
+      가입 문의: <a href="mailto:youth@ubu.ba">youth@ubu.ba</a>
+    </p>
+  </section>
+
+  <!-- SUPPORT -->
+  <section id="support">
+    <div class="support-inner">
+      <div>
+        <div class="section-label fade-in">후원</div>
+        <h2 class="support-title fade-in">어부바를<br>응원해 주세요</h2>
+        <p class="support-desc fade-in">
+          어부바는 여러분의 후원으로 운영됩니다. 학생인권보장을 위한 캠페인, 학교별 분회 지원, 민주주의 교육 프로그램 등 여러 활동들을 지원해 주실 든든한 후원자가 필요합니다.
+        </p>
+      </div>
+      <div class="support-right">
+        <div class="account-card fade-in">
+          <div class="ac-label">후원 계좌</div>
+          <div class="ac-bank">토스뱅크</div>
+          <div class="ac-number">1002-4627-8165</div>
+          <div class="ac-holder">예금주 · 윤건우(어부바)</div>
+        </div>
+
+        <div id="stb_subscribe" class="fade-in" style="margin-top:32px;">
+          <form action="https://stibee.com/api/v1.0/lists/PHB2Shw7sGiGytKwBBa769BEvPdKYA==/public/subscribers" method="POST" target="_blank" accept-charset="utf-8" class="stb_form" name="stb_subscribe_form" id="stb_subscribe_form" data-lang="" novalidate>
+            <h1 class="stb_form_title">어부바 후원회원 뉴스레터 구독하기</h1>
+            <fieldset class="stb_form_set">
+              <label for="stb_email" class="stb_form_set_label">이메일 주소<span class="stb_asterisk">*</span></label>
+              <input type="text" class="stb_form_set_input" id="stb_email" name="email" required="required">
+              <div class="stb_form_msg_error" id="stb_email_error"></div>
+            </fieldset>
+            <fieldset class="stb_form_set">
+              <label for="stb_phone" class="stb_form_set_label">전화번호<span class="stb_asterisk">*</span></label>
+              <input type="text" class="stb_form_set_input" id="stb_phone" name="phone" required="required">
+              <div class="stb_form_msg_error" id="stb_phone_error"></div>
+            </fieldset>
+            <fieldset class="stb_form_set">
+              <label for="stb_name" class="stb_form_set_label">이름</label>
+              <input type="text" class="stb_form_set_input" id="stb_name" name="name">
+              <div class="stb_form_msg_error" id="stb_name_error"></div>
+            </fieldset>
+            <div class="stb_form_policy">
+              <label>
+                <input type="checkbox" id="stb_policy" value="stb_policy_true">
+                <span>(필수)</span>
+                <button id="stb_form_modal_open" data-modal="stb_form_policy_modal" class="stb_form_modal_open_btn" type="button">개인정보 수집 및 이용</button>에 동의합니다.
+              </label>
+              <div class="stb_form_msg_error" id="stb_policy_error"></div>
+              <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_policy_modal">
+                <div class="stb_form_modal_body">
+                  <h1 class="stb_form_modal_title">개인정보 수집 및 이용</h1>
+                  <div class="stb_form_modal_text">뉴스레터 발송을 위한 최소한의 개인정보를 수집하고 이용합니다. 수집된 정보는 발송 외 다른 목적으로 이용되지 않으며, 서비스가 종료되거나 구독을 해지할 경우 즉시 파기됩니다.</div>
+                  <div class="stb_form_modal_btn">
+                    <button id="stb_form_modal_close" class="stb_form_modal_close_btn" data-modal="stb_form_policy_modal" type="button">닫기</button>
+                  </div>
+                </div>
+                <div class="stb_form_modal_bg" id="stb_form_modal_bg"></div>
+              </div>
+            </div>
+            <div class="stb_form_result" id="stb_form_result"></div>
+            <fieldset class="stb_form_set_submit">
+              <button type="submit" class="stb_form_submit_button" id="stb_form_submit_button" style="background-color:#DFD660;color:#000000;">구독하기</button>
+            </fieldset>
+          </form>
+        </div>
+        <script type="text/javascript" src="https://resource.stibee.com/subscribe/stb_subscribe_form.js"></script>
+
+        <p style="font-size:13px;color:var(--gray);margin-top:20px;">
+          후원 문의: <a href="mailto:youth@ubu.ba" style="color:var(--black);font-weight:700;">youth@ubu.ba</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">어부바</div>
+        <p class="footer-tagline">청소년모임 어부바<br>좌도, 우도 아닌 위로.</p>
+      </div>
+      <div class="footer-contact">
+        <p>문의 · <a href="mailto:youth@ubu.ba">youth@ubu.ba</a></p>
+        <p>서울특별시</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 청소년모임 어부바. 모든 권리 보유.</span>
+      <span>함께할 때 더 강합니다.</span>
+    </div>
+    </div>
+  </footer>
+
+
+  <!-- NEWS MODAL -->
+  <div class="news-modal-backdrop" id="modalBackdrop"></div>
+  <div class="news-modal" id="newsModal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div class="modal-meta">
+        <span class="news-item-cat" id="modalCat"></span>
+        <span class="modal-date" id="modalDate"></span>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <img id="modalImage" style="display:none;width:100%;max-height:420px;object-fit:cover;margin-bottom:28px;border:1.5px solid var(--black);" alt="">
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // ── 스크롤 fade-in ──────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  (function() {
+    // ── 구글 Apps Script 소식 연동 ──────────────────────────────
+
+    let allNews = [];
+    let currentCat = '전체';
+
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxs9gTpV2NVE4sKAHY_9xiDs3nwdvqqE6W4AR6HxUn7GkNsdTwvHwvg1J6vWTbxExsxkQ/exec';
+
+    async function loadNews() {
+      const list = document.getElementById('newsList');
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        if (!res.ok) throw new Error('fetch failed');
+        const data = await res.json();
+
+        allNews = data.map(r => ({
+          date:    String(r['날짜'] || r.date || '').trim().slice(0, 10),
+          cat:     String(r['카테고리'] || r.cat || '').trim(),
+          title:   String(r['제목'] || r.title || '').trim(),
+          content: String(r['내용'] || r.content || '').trim(),
+          image:   String(r['이미지URL'] || r.image || '').trim(),
+          link:    String(r['링크(선택)'] || r.link || '').trim(),
+        })).filter(r => r.title).reverse();
+
+        renderNews();
+      } catch (e) {
+        console.error(e);
+        list.innerHTML = '<div class="news-empty">소식을 불러오지 못했습니다.<br>잠시 후 다시 시도해주세요.</div>';
+      }
+    }
+
+    function renderNews() {
+      const list = document.getElementById('newsList');
+      const filtered = currentCat === '전체'
+        ? allNews
+        : allNews.filter(n => n.cat === currentCat);
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="news-empty">해당 카테고리의 소식이 없습니다.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((n, i) => `
+        <div class="news-item" data-idx="${allNews.indexOf(n)}" tabindex="0">
+          <span class="news-item-date">${n.date}</span>
+          <span class="news-item-cat cat-${n.cat}">${n.cat}</span>
+          <span class="news-item-title">${n.title}</span>
+          <span class="news-arrow">→</span>
+        </div>`).join('');
+
+      list.querySelectorAll('.news-item').forEach(el => {
+        el.addEventListener('click', () => openModal(allNews[el.dataset.idx]));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(allNews[el.dataset.idx]); });
+      });
+    }
+
+    // ── 모달 ──
+    const backdrop = document.getElementById('modalBackdrop');
+    const modal    = document.getElementById('newsModal');
+    const closeBtn = document.getElementById('modalClose');
+
+    function openModal(item) {
+      document.getElementById('modalCat').textContent   = item.cat;
+      document.getElementById('modalCat').className     = `news-item-cat cat-${item.cat}`;
+      document.getElementById('modalDate').textContent  = item.date;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalContent').textContent = item.content;
+
+      const imgEl = document.getElementById('modalImage');
+      if (item.image) {
+        // 구글 드라이브 링크를 직접 보기 URL로 변환
+        let imgSrc = item.image;
+        const driveMatch = imgSrc.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (driveMatch) {
+          imgSrc = `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
+        }
+        imgEl.src = imgSrc;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+        imgEl.src = '';
+      }
+
+      const footer = document.getElementById('modalFooter');
+      footer.innerHTML = item.link
+        ? `<a class="modal-link-btn" href="${item.link}" target="_blank" rel="noopener">원문 보기 →</a>`
+        : '';
+
+      backdrop.classList.add('open');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('open');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        renderNews();
+      });
+    });
+
+    loadNews();
+  })(); // IIFE
+  </script>
+</body>
+</html>
